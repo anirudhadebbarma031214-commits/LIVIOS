@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#050912"><meta name="description" content="L.I.V.I.O.S. — your personal online AI assistant.">
+  <title>L.I.V.I.O.S. — Personal AI</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">L</span><span>L.I.V.I.O.S.<small>PERSONAL INTELLIGENCE</small></span></a>
+      <button class="new-chat" id="newChat">＋ <span>New conversation</span></button>
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav-item active" data-view="assistant">◉ <span>AI Assistant</span></button>
+      <button class="nav-item" data-view="tools">⌘ <span>Quick tools</span></button>
+      <button class="nav-item" data-view="about">◇ <span>About L.I.V.I.O.S.</span></button>
+      <div class="side-spacer"></div>
+      <div class="connection"><i id="statusDot"></i><span id="connectionText">AI connection not configured</span></div>
+      <div class="profile"><div class="avatar">A</div><div><b>ANI STUDIO</b><small>CREATOR</small></div><span class="profile-menu">•••</span></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><button class="mobile-menu" id="mobileMenu">☰</button><div><span class="eyebrow">PERSONAL AI SYSTEM</span><h1 id="pageTitle">AI Assistant</h1></div><div class="top-actions"><span class="secure-pill">⌑ PRIVATE SESSION</span><button class="icon-btn" id="settingsBtn" title="Settings">⚙</button></div></header>
+      <section class="content" id="assistantView">
+        <div class="welcome" id="welcome">
+          <div class="core-wrap"><div class="core-ring ring-one"></div><div class="core-ring ring-two"></div><div class="core-ring ring-three"></div><div class="core-core"><span>L</span></div><div class="core-orbit"></div></div>
+          <div class="system-state"><i></i> SYSTEM READY <span>•</span> AWAITING INPUT</div>
+          <h2>How can I help<br><em>you today?</em></h2><p>I’m L.I.V.I.O.S., your personal digital assistant.<br>Ask me anything or choose a starting point.</p>
+          <div class="suggestions"><button class="suggestion" data-prompt="Explain something difficult in simple words."><b>✳</b><span><strong>Explain anything</strong><small>Make complex topics simple</small></span>↗</button><button class="suggestion" data-prompt="Help me plan my day with a simple checklist."><b>▤</b><span><strong>Plan my day</strong><small>Organise tasks and ideas</small></span>↗</button><button class="suggestion" data-prompt="Give me three creative project ideas I can build."><b>⌘</b><span><strong>Build something</strong><small>Explore creative ideas</small></span>↗</button></div>
+        </div>
+        <div class="messages" id="messages" aria-live="polite"></div>
+      </section>
+      <section class="content hidden" id="toolsView"><div class="section-heading"><span class="eyebrow">BUILT-IN UTILITIES</span><h2>Quick tools</h2><p>Small utilities, ready when you need them.</p></div><div class="tool-grid"><article class="tool-card"><span>◷</span><h3>Live clock</h3><strong id="clock">--:--:--</strong><small id="today"></small></article><article class="tool-card"><span>▣</span><h3>Calculator</h3><input id="calcInput" placeholder="Example: (25 + 5) * 2"><button id="calcButton">Calculate</button><strong id="calcResult">Result appears here</strong></article><article class="tool-card"><span>☷</span><h3>Quick notes</h3><textarea id="notes" placeholder="Write a thought..."></textarea><small>Saved in this browser</small></article></div></section>
+      <section class="content hidden" id="aboutView"><div class="section-heading"><span class="eyebrow">THE PROJECT</span><h2>L.I.V.I.O.S.</h2><p>Logical Intelligence &amp; Virtual Interactive Operating System</p></div><div class="about-panel"><div class="about-symbol">L.</div><h3>Your intelligence. Your command.</h3><p>L.I.V.I.O.S. is a browser-based personal AI assistant created by ANI STUDIO. It is designed to bring conversation, useful tools and a focused workspace together in one place.</p><div class="about-meta"><span>VERSION <b>0.1.0</b></span><span>PLATFORM <b>WEB</b></span><span>CREATOR <b>ANI STUDIO</b></span></div></div></section>
+      <div class="composer-wrap" id="composerWrap"><div class="composer"><textarea id="prompt" rows="1" placeholder="Message L.I.V.I.O.S...." aria-label="Message L.I.V.I.O.S."></textarea><button class="send-btn" id="sendBtn" aria-label="Send message">↑</button></div><div class="composer-foot"><span>↳ ENTER TO SEND · SHIFT + ENTER FOR NEW LINE</span><span>AI CAN MAKE MISTAKES · VERIFY IMPORTANT INFO</span></div></div>
+      <footer>DESIGNED BY <b>ANI STUDIO</b><span> L.I.V.I.O.S. WEB INTERFACE · 2026</span></footer>
+    </main>
+  </div>
+  <dialog id="settingsDialog"><form method="dialog" class="settings"><button class="close-dialog" aria-label="Close">×</button><span class="eyebrow">CONFIGURATION</span><h2>AI connection</h2><p>Connect your secure backend endpoint. Never put a private API key in this website.</p><label for="endpoint">Cloudflare Worker URL</label><input id="endpoint" type="url" placeholder="https://your-worker.your-subdomain.workers.dev"><div class="dialog-actions"><button class="secondary" value="cancel">Cancel</button><button class="primary" id="saveSettings" value="default">Save connection</button></div><small id="settingsHint">Your endpoint is stored only in this browser.</small></form></dialog>
+  <script src="app.js"></script>
+</body></html>
