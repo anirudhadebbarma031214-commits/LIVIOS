@@ -13,13 +13,13 @@ export default {
       const body = await request.json();
       const message = typeof body.message === "string" ? body.message.trim() : "";
       if (!message || message.length > 8000) return new Response(JSON.stringify({ error: "Message must contain 1–8000 characters." }), { status: 400, headers: corsHeaders });
-      const upstream = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent", {
+      const upstream = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent", {
         method: "POST",
         headers: { "Content-Type": "application/json", "x-goog-api-key": env.GEMINI_API_KEY },
         body: JSON.stringify({
           system_instruction: { parts: [{ text: "You are L.I.V.I.O.S., a friendly, intelligent personal AI assistant created by ANI STUDIO. Be helpful, clear, honest, and concise. You are running inside a web app. Never claim to control the user's computer or browse the live web unless a tool actually provides that ability." }] },
           contents: [{ role: "user", parts: [{ text: message }] }],
-          generationConfig: { temperature: 0.7, maxOutputTokens: 1200 }
+          generationConfig: { maxOutputTokens: 1200 }
         })
       });
       const result = await upstream.json();
